@@ -26,7 +26,7 @@ import speech
 from logHandler import log
 from synthDrivers import _espeak
 from synthDriverHandler import SynthDriver, VoiceInfo, synthIndexReached, synthDoneSpeaking
-from driverHandler import NumericDriverSetting
+from autoSettingsUtils.driverSetting import NumericDriverSetting
 
 
 class AudioThread(threading.Thread):
@@ -153,8 +153,8 @@ class SynthDriver(SynthDriver):
 	supportedSettings=(SynthDriver.VoiceSetting(),SynthDriver.RateSetting(),SynthDriver.PitchSetting(),SynthDriver.VolumeSetting(),SynthDriver.InflectionSetting())
 
 	supportedCommands = {
-		speech.IndexCommand,
-		speech.PitchCommand,
+		speech.commands.IndexCommand,
+		speech.commands.PitchCommand,
 	}
 
 	supportedNotifications = {synthIndexReached,synthDoneSpeaking}
@@ -181,9 +181,9 @@ class SynthDriver(SynthDriver):
 			index+=1
 		endPause=20
 		for item in speakList:
-			if isinstance(item,speech.PitchCommand):
+			if isinstance(item,speech.commands.PitchCommand):
 				pitchOffset=item.offset
-			elif isinstance(item,speech.IndexCommand):
+			elif isinstance(item,speech.commands.IndexCommand):
 				userIndex=item.index
 			elif isinstance(item,str):
 				textList=re_textPause.split(item)
